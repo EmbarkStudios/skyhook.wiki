@@ -30,7 +30,9 @@ It returns the ``QThread`` and the ``Server`` object.
 
 Blender
 --------------
-Blender is a bit finicky when it comes to executing anything from ``bpy.ops`` in a thread different than the main program thread. Because of this, we have to make an object that gets instructions from the SkyHook server whenever the server handles a request. This object is called a ``MainThreadExecutor`` and lives in the ``skyhook.server`` module. Adding functionality to the ``blender`` module also needs some extra care.
+Blender is a bit finicky when it comes to executing anything from ``bpy.ops`` in a thread different than the main program thread. Because of this, we have to make an object that gets instructions from the SkyHook server whenever the server handles a request. This object is called a ``MainThreadExecutor`` and lives in the ``skyhook.server`` module. While the SkyHook server runs in a separate thread, the ``MainThreadExecutor`` (as the name suggests) runs in Blender's main thread. We pass information from the server to the main thread so it can safely be executed there. 
+
+Adding functionality to the ``blender`` module also needs some extra care.
 
 You can run construct the server like this:
 
@@ -74,7 +76,7 @@ Blender as a whole is a bit weirder when it comes to running a Qt Application an
     # Blender needs these packages to run skyhook
     required = {"PySide2", "requests", "git+https://github.com/EmbarkStudios/skyhook"}
     
-    # Let's fine the missing packages
+    # Let's find the missing packages
     installed = {pkg.key for pkg in pkg_resources.working_set}
     missing = required - installed
     
