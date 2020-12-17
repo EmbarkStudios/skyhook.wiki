@@ -5,7 +5,9 @@
 ### Server
 
  [The server](The-server)	
+
  [Server functionality](Server-functionality)
+
  [Server commands](Server-commands)
 
 ### Client
@@ -13,4 +15,5 @@
 
 ### Unreal Engine
  [Unreal Engine 4.26 and up](Unreal-Engine-4.26-and-up)
+
  [Unreal Engine 4.25](Unreal-Engine-4.25)
