@@ -1,3 +1,3 @@
 # Server
-[The server](The server)
-[Server functionality](Server functionality)
+    [The server](The server)
+    [Server functionality](Server functionality)
