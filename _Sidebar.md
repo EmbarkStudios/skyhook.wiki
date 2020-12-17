@@ -1,4 +1,5 @@
-# Server
+SkyHook
 
-* [https://github.com/EmbarkStudios/skyhook/wiki/The-server](The server)
-* [https://github.com/EmbarkStudios/skyhook/wiki/Server-functionality](Server functionality)
+- [[Server]]
+
+[Server functionality] (https://github.com/EmbarkStudios/skyhook/wiki/Server-functionality)
