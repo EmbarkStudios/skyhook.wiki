@@ -5,8 +5,8 @@
 ### Server
 
  [The server](The-server)	
-
  [Server functionality](Server-functionality)
+ [Server commands](Server-commands)
 
 ### Client
  [The client](Client)
