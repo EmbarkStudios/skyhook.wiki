@@ -1,5 +1,6 @@
-SkyHook in Unreal
-===================
+When I made the first version of SkyHook, we were using Unreal Engine 4.25 at Embark Studios, so this is where I did all my testing. As it turned out, the implementation of Python was a bit flawed as pointed out in this `UDN question <https://udn.unrealengine.com/s/question/0D52L00004nVOYzSAO/very-weird-behavior-using-web-remote-control-and-python-functions>`_. This very annoying bug has been fixed in 4.26, which is excellent news. Web Remote Control also has received some updates in 4.26
+
+I'm linking to the original documentation I wrote for 4.25 here. 
 
 SkyHook server in Unreal
 --------------------------
@@ -8,7 +9,7 @@ Unreal is a bit of a different beast. It does support Python for editor related 
 
 Web Remote Control is a plugin you have first have to load before you can use it. It's still very much in beta right now and changing any functionality is not easy. At time of writing, using Unreal Engine 4.25, you can't even change the port it binds to (8080). After you've loaded the plugin, start it by typing ``WebControl.StartServer`` in the default ``Cmd`` console in the Output Log window. Or, if you want to always start with the project, enter ``WebControl.EnableServerOnStartup 1``.
 
-Loading a SkyHook module in Unreal is done by just importing it like normal. Assuming the code for the SkyHook module is in a file called "skyhook" in the Python folder, you can just do:
+Loading a SkyHook module in Unreal is done by just importing it like normal. Assuming the code for the SkyHook module is in a file called "skyhook" in the Python folder (/Game/Content/Python), you can just do:
 
 .. code-block:: python
 
@@ -60,9 +61,12 @@ Returning values to the SkyHook client
 .. warning::
     Here be dragons!
 
+.. image:: https://github.com/EmbarkStudios/skyhook/blob/main/wiki-images/dragon_martin_woortman.png?raw=true
+    :align: center
+
 Alright, bear with me here. As of time of writing (4.25), there seems to be a very weird bug in Unreal Engine when it comes to executing Python code through Web Remote Control. It's reported on UDN, but so far it's not been fixed. The following problem occurs:
 
-When a Python function is executed through Web Remote Control that takes parameters AND returns a value, it bugs out. It's does something very weird where the first argument becomes `None` or 0 and nothing is returned. To get around that weird behaviour, I'm setting a global variable as the return value of a function. That value is then fetched and returned through Web Remote Control.
+When a Python function is executed through Web Remote Control that takes parameters AND returns a value, it bugs out. It's does something very weird where the first argument becomes `None` or 0 and nothing is returned. To get around that weird behavior, I'm setting a global variable as the return value of a function. That value is then fetched and returned through Web Remote Control.
 
 Is it elegant? No!
 
