@@ -1,6 +1,6 @@
 
 # Overview
-### [Home] (https://github.com/EmbarkStudios/skyhook/wiki)
+[Home](https://github.com/EmbarkStudios/skyhook/wiki)
 
 ### Server
 
