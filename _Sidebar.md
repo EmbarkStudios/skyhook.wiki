@@ -6,4 +6,7 @@
 
  [The server](The-server)	
 
- [Server functionality](Server-functionality)	
+ [Server functionality](Server-functionality)
+
+### Client
+ [The client](Client)
