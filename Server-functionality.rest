@@ -8,22 +8,22 @@ To load the modules when constructing the server, you just pass a list to the ``
 
 .. code-block:: python
 
-    import skyhook.server as shs
+    import skyhook.server
     # import the maya module to then pass into the load_modules argument
     import skyhook.modules.maya as maya_module
-    from skyhook.constants import HostPrograms
+    from skyhook import HostPrograms
 
-    thread, server = shs.start_server_in_thread(host_program=HostPrograms.houdini, load_modules=["houdini", maya_module])
+    thread, server = skyhook.server.start_server_in_thread(host_program=HostPrograms.houdini, load_modules=["houdini", maya_module])
 
 If you don't want to restart the server and have access to the ``Server`` object, you can invoke the ``hotload_module()`` function to add a module:
 
 .. code-block:: python
 
-    import skyhook.server as shs
+    import skyhook.server
     import skyhook.modules.maya as maya_module
-    from skyhook.constants import HostPrograms
+    from skyhook import HostPrograms
 
-    thread, server = shs.start_server_in_thread(host_program=HostPrograms.houdini)
+    thread, server = skyhook.server.start_server_in_thread(host_program=HostPrograms.houdini)
     # server is running, now hotload some modules
     server.hotload_module("houdini")
     server.hotload_module(maya_module)
@@ -33,10 +33,10 @@ If you don't have access to the ``Server`` object, you can also use the server c
 
 .. code-block:: python
 
-    import skyhook.client as shc
-    from skyhook.constants import ServerCommands
+    import skyhook.client
+    from skyhook import ServerCommands
 
-    maya_client = shc.MayaClient()
+    maya_client = skyhook.client.MayaClient()
     maya_client.execute(ServerCommands.SKY_HOTLOAD, parameters={"modules": ["maya"]})
 
 
@@ -48,12 +48,12 @@ Example:
 
 .. code-block:: python
 
-    import skyhook.server as shs
+    import skyhook.server
     import skyhook.modules.maya as maya_module
     import embark_tools.Core.houdini_utils as houdini_utils
-    from skyhook.constants import HostPrograms
+    from skyhooks import HostPrograms
 
-    thread, server = shs.start_server_in_thread(host_program=HostPrograms.houdini)
+    thread, server = skyhook.server.start_server_in_thread(host_program=HostPrograms.houdini)
     server.hotload_module("embark_tools.Core.maya_utils", is_skyhook_module=False)
     server.hotload_module(houdini_utils, is_skyhook_module=False)
 
@@ -61,11 +61,11 @@ When doing this using the ``SKY_HOTLOAD`` command:
 
 .. code-block:: python
 
-    import skyhook.client as shc
+    import skyhook.client
     import skyhook.modules.maya as maya
-    from skyhook.constants import ServerCommands
+    from skyhook import ServerCommands
 
-    maya_client = shc.MayaClient()
+    maya_client = skyhook.client.MayaClient()
     maya_client.execute(ServerCommands.SKY_HOTLOAD, parameters={"modules": ["embark_tools.Core.maya_utils"], "is_skyhook_module": False})
 
 This will bring in all the functions from those modules.
@@ -78,11 +78,11 @@ This will bring in all the functions from those modules.
 
 .. code-block:: python
 
-    import skyhook.client as shc
+    import skyhook.client
     import skyhook.modules.maya as maya_module
-    from skyhook.constants import ServerCommands
+    from skyhookimport ServerCommands
 
-    maya_client = shc.MayaClient()
+    maya_client = skyhook.client.MayaClient()
     # send the module as a Python module instead of a string
     maya_client.execute(ServerCommands.SKY_HOTLOAD, parameters={"modules": [maya_module], "is_skyhook_module": False})
 
