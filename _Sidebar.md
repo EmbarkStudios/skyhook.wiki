@@ -2,6 +2,9 @@
 # Overview
 [Home](https://github.com/EmbarkStudios/skyhook/wiki)
 
+### General
+ [Constants module](Constants-module)
+
 ### Server
 
  [The server](The-server)	
