@@ -86,10 +86,11 @@ One of the ``ServerCommands`` is ``SKY_HOTLOAD``. You can use this to add functi
 .. code-block:: python
 
     import skyhook.client
+    import skyhook.constants as shk
     import skyhook.modules.maya as maya
     from skyhook import ServerCommands
 
     maya_client = skyhook.client.MayaClient()
-    maya_client.execute(ServerCommands.SKY_HOTLOAD, parameters={"modules": ["embark_tools.Core.maya_utils"], "is_skyhook_module": False})
+    maya_client.execute(ServerCommands.SKY_HOTLOAD, parameters={shk.Constants.module: ["embark_tools.Core.maya_utils"], "is_skyhook_module": False})
 
 This will bring in all the functions from those modules.
