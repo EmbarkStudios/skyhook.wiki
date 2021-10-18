@@ -10,7 +10,7 @@ Maya and Houdini will happily execute any Python code in a different thread with
 .. code-block:: python
 
     from skyhook.server import Server
-    skyhook_server = Server(host_program="maya", load_modules=["maya"])
+    skyhook_server = Server(host_program="maya", load_modules=["maya_mod"])
     thread_object = QThread()
     skyhook_server.is_terminated.connect(partial(__kill_thread, thread_object))
     skyhook_server.moveToThread(thread_object)
