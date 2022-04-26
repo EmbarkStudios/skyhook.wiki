@@ -1,4 +1,4 @@
-The server is built on Python's ``wsgiref.simple_server`` and PyQt5/PySide2. Once it's started, it enters an infinite loop where it continues to take requests until its ``__keep_running`` boolean is set to False.
+The server at its core is a very simple HTTPRequestHandler. Once it's started, it enters an infinite loop where it continues to take requests until its ``__keep_running`` boolean is set to False.
 Depending on where you're using the server, you might use different ways to start it. Also, every host program has its own predefined port to which the server binds itself. This can be overridden if you want (``Server.port``) This could potentially be useful if you have both a GUI and a headless version of a program running.
 
 
@@ -124,9 +124,7 @@ SkyHook doesn't necessarily need to run inside a host program. It can be a stand
 
 .. code-block:: python
 
-    import skyhook.server as shs
-    from skyhook.constants import HostPrograms
-
+    from skyhook.server import Server
     skyhook_server = Server()
     skyhook_server.start_listening()
 
